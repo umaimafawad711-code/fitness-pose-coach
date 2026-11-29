@@ -33,7 +33,8 @@ class WorkoutAdapter(
 
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
         val workout = getItem(position)
-        holder.binding.tvTitle.text = "${workout.exerciseType().displayName} · ${workout.reps} reps"
+        holder.binding.tvTitle.text = "${workout.exerciseType().displayName} · " +
+                "${workout.reps} ${workout.exerciseType().unitLabel}"
         holder.binding.tvDetails.text = "${DATE_FORMAT.format(Date(workout.timestamp))}" +
                 " · ${formatDuration(workout.durationSec)} · form ${workout.formScore}"
         holder.binding.btnDelete.setOnClickListener { onDelete(workout) }

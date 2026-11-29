@@ -18,5 +18,7 @@ data class WorkoutEntity(
     val formScore: Int
 )
 
-fun WorkoutEntity.exerciseType(): ExerciseType =
-    ExerciseType.entries.firstOrNull { it.name == exercise } ?: ExerciseType.SQUAT
+fun WorkoutEntity.exerciseType(): ExerciseType = when (exercise) {
+    "PUSH_UP" -> ExerciseType.PUSHUP // name used before the enum was renamed
+    else -> ExerciseType.entries.firstOrNull { it.name == exercise } ?: ExerciseType.SQUAT
+}

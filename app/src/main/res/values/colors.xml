@@ -2,4 +2,31 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+
+    <color name="background">#F4F7FB</color>
+    <color name="surface">#FFFFFF</color>
+    <color name="surface_variant">#E3EAF3</color>
+    <color name="on_surface">#0B1F3A</color>
+    <color name="on_surface_variant">#44566C</color>
+    <color name="outline">#CBD5E1</color>
+
+    <!-- Call to action (orange): only "go" buttons -->
+    <color name="cta">#C2410C</color>
+    <color name="on_cta">#FFFFFF</color>
+    <color name="cta_container">#FFE4D1</color>
+    <color name="on_cta_container">#5A1E00</color>
+
+    <!-- Progress and success (green) -->
+    <color name="brand_primary">#15803D</color>
+    <color name="brand_on_primary">#FFFFFF</color>
+    <color name="container">#D6F3E1</color>
+    <color name="on_container">#0B3D1F</color>
+
+    <!-- Information (cyan) -->
+    <color name="brand_secondary">#0E7490</color>
+    <color name="brand_on_secondary">#FFFFFF</color>
+
+    <!-- Danger (red) and achievement (gold) -->
+    <color name="error">#DC2626</color>
+    <color name="trophy_gold">#F59E0B</color>
 </resources>

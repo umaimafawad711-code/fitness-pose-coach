@@ -1,6 +1,6 @@
 package com.umaimafawad711.fitnessposecoach.ui.history
 
-import android.graphics.Color
+
 import android.os.Bundle
 import android.view.View
 import androidx.core.view.isVisible
@@ -64,6 +64,8 @@ class HistoryScreen : Fragment(R.layout.fragment_history) {
     }
 
     private fun drawCharts(binding: FragmentHistoryBinding, stats: List<DailyStat>, textColor: Int) {
+        val barColor = MaterialColors.getColor(binding.root, com.google.android.material.R.attr.colorSecondary)
+        val lineColor = MaterialColors.getColor(binding.root, com.google.android.material.R.attr.colorTertiary)
         val days = lastDayKeys(WorkoutViewModel.DAYS_IN_CHART)
         val labels = days.map { it.substring(5) } // MM-dd
         val byDay = stats.associateBy { it.day }
@@ -73,7 +75,7 @@ class HistoryScreen : Fragment(R.layout.fragment_history) {
             BarEntry(index.toFloat(), (byDay[day]?.totalReps ?: 0).toFloat())
         }
         val barSet = BarDataSet(barEntries, "Reps").apply {
-            color = GREEN
+            color = barColor
             valueTextColor = textColor
             valueTextSize = 11f
             valueFormatter = object : ValueFormatter() {
@@ -93,8 +95,8 @@ class HistoryScreen : Fragment(R.layout.fragment_history) {
             byDay[day]?.let { Entry(index.toFloat(), it.avgFormScore.toFloat()) }
         }
         val lineSet = LineDataSet(lineEntries, "Form score").apply {
-            color = BLUE
-            setCircleColor(BLUE)
+            color = lineColor
+            setCircleColor(lineColor)
             lineWidth = 2.5f
             circleRadius = 4f
             valueTextColor = textColor
@@ -155,7 +157,5 @@ class HistoryScreen : Fragment(R.layout.fragment_history) {
 
     private companion object {
         const val MAX_LISTED = 50
-        val GREEN = Color.parseColor("#2ECC71")
-        val BLUE = Color.parseColor("#3498DB")
     }
 }

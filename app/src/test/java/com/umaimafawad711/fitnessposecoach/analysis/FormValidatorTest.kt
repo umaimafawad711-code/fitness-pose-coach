@@ -37,7 +37,7 @@ class FormValidatorTest {
     )
 
     private val squat = FormValidator(ExerciseType.SQUAT)
-    private val pushUp = FormValidator(ExerciseType.PUSH_UP)
+    private val pushUp = FormValidator(ExerciseType.PUSHUP)
     private val lunge = FormValidator(ExerciseType.LUNGE)
 
     @Test
@@ -84,7 +84,7 @@ class FormValidatorTest {
             Triple(LEFT_HIP, 0.50f, 0.70f),
             Triple(LEFT_ANKLE, 0.80f, 0.50f)
         )
-        assertEquals(FormValidator.MSG_BODY_LINE, pushUp.validate(sag).message)
+        assertEquals(FormValidator.MSG_HIPS_SAG, pushUp.validate(sag).message)
     }
 
     @Test

@@ -106,4 +106,29 @@ class WorkoutDaoTest {
     fun dailyStats_emptyTable_returnsEmptyList() = runBlocking<Unit> {
         assertEquals(0, dao.observeDailyStats(since = 0L).first().size)
     }
+
+    @Test
+    fun dailyStats_plankSecondsAreNotAddedToReps() = runBlocking<Unit> {
+        dao.insert(workout(at(0, 8), reps = 10))
+        dao.insert(workout(at(0, 9), reps = 45).copy(exercise = ExerciseType.PLANK.name))
+        val today = dao.observeDailyStats(since = 0L).first().last()
+        assertEquals(10, today.totalReps)
+        assertEquals(2, today.sessions)
+    }
+    @Test
+    fun repsSince_sumsTodayAndSkipsPlankAndOldRows() = runBlocking<Unit> {
+        dao.insert(workout(at(0, 8), reps = 10))
+        dao.insert(workout(at(0, 9), reps = 5))
+        dao.insert(workout(at(0, 10), reps = 60).copy(exercise = ExerciseType.PLANK.name))
+        dao.insert(workout(at(3, 8), reps = 40))
+        assertEquals(15, dao.observeRepsSince(since = at(0, 0)).first())
+    }
+    @Test
+    fun holdSecondsSince_sumsOnlyTodaysPlank() = runBlocking<Unit> {
+        dao.insert(workout(at(0, 8), reps = 30).copy(exercise = ExerciseType.PLANK.name))
+        dao.insert(workout(at(0, 9), reps = 25).copy(exercise = ExerciseType.PLANK.name))
+        dao.insert(workout(at(0, 10), reps = 99)) // a squat session must not count
+        dao.insert(workout(at(3, 8), reps = 40).copy(exercise = ExerciseType.PLANK.name))
+        assertEquals(55, dao.observeHoldSecondsSince(since = at(0, 0)).first())
+    }
 }

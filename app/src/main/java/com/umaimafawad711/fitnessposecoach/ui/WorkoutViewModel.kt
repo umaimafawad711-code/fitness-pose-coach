@@ -14,6 +14,8 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import com.umaimafawad711.fitnessposecoach.data.UserPreferences
+import com.umaimafawad711.fitnessposecoach.analysis.ExerciseKind
 
 /** Activity-scoped: shared by ExerciseSelect, Camera, Summary and History screens. */
 class WorkoutViewModel(application: Application) : AndroidViewModel(application) {
@@ -22,7 +24,15 @@ class WorkoutViewModel(application: Application) : AndroidViewModel(application)
 
     /** Set by the exercise select screen before navigating to the camera. */
     var selectedExercise: ExerciseType = ExerciseType.SQUAT
+    val prefs: UserPreferences = getApplication<FitnessApp>().userPreferences
 
+    val todayReps: StateFlow<Int> = repository.observeTodayReps()
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), 0)
+    val todayPlankSeconds: StateFlow<Int> = repository.observeTodayPlankSeconds()
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), 0)
+    /** Today's reps including the session just finished; null until that session is saved. */
+    private val _sessionTodayTotal = MutableStateFlow<Int?>(null)
+    val sessionTodayTotal: StateFlow<Int?> = _sessionTodayTotal.asStateFlow()
     private val _lastSession = MutableStateFlow<SessionResult?>(null)
     val lastSession: StateFlow<SessionResult?> = _lastSession.asStateFlow()
 
@@ -33,10 +43,19 @@ class WorkoutViewModel(application: Application) : AndroidViewModel(application)
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
 
     /** Shows the result immediately and persists it. Sessions without a single rep are not saved. */
+    /** Shows the result immediately and persists it. Sessions without a single rep are not saved. */
     fun finishSession(result: SessionResult) {
         _lastSession.value = result
-        if (result.reps > 0) {
-            viewModelScope.launch { repository.save(result) }
+        _sessionTodayTotal.value = null
+        viewModelScope.launch {
+            if (result.reps > 0) repository.save(result)
+            // Plank is judged in seconds against the plank target, everything else in reps.
+            _sessionTodayTotal.value = if (result.exercise.kind == ExerciseKind.HOLD) {
+                repository.todayPlankSeconds()
+            } else {
+                repository.todayReps()
+            }
+
         }
     }
 

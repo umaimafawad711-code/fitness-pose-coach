@@ -18,6 +18,8 @@ object Joints {
     val RIGHT_ELBOW = Joint(BodyPart.RIGHT_SHOULDER, BodyPart.RIGHT_ELBOW, BodyPart.RIGHT_WRIST)
     val LEFT_HIP = Joint(BodyPart.LEFT_SHOULDER, BodyPart.LEFT_HIP, BodyPart.LEFT_KNEE)
     val RIGHT_HIP = Joint(BodyPart.RIGHT_SHOULDER, BodyPart.RIGHT_HIP, BodyPart.RIGHT_KNEE)
+    val LEFT_ARM_RAISE = Joint(BodyPart.LEFT_HIP, BodyPart.LEFT_SHOULDER, BodyPart.LEFT_WRIST)
+    val RIGHT_ARM_RAISE = Joint(BodyPart.RIGHT_HIP, BodyPart.RIGHT_SHOULDER, BodyPart.RIGHT_WRIST)
 }
 
 object AngleCalculator {

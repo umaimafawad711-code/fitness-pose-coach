@@ -1,9 +1,37 @@
-<resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
-    <style name="Base.Theme.FitnessPoseCoach" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your light theme here. -->
-        <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.FitnessPoseCoach" parent="Theme.Material3.DayNight.NoActionBar">
+        <!-- Orange = go. Green = progress. Cyan = information. -->
+        <item name="colorPrimary">@color/cta</item>
+        <item name="colorOnPrimary">@color/on_cta</item>
+        <item name="colorPrimaryContainer">@color/cta_container</item>
+        <item name="colorOnPrimaryContainer">@color/on_cta_container</item>
+        <item name="colorSecondary">@color/brand_primary</item>
+        <item name="colorOnSecondary">@color/brand_on_primary</item>
+        <item name="colorSecondaryContainer">@color/container</item>
+        <item name="colorOnSecondaryContainer">@color/on_container</item>
+        <item name="colorTertiary">@color/brand_secondary</item>
+        <item name="colorOnTertiary">@color/brand_on_secondary</item>
+
+        <item name="colorSurface">@color/surface</item>
+        <item name="colorOnSurface">@color/on_surface</item>
+        <item name="colorSurfaceVariant">@color/surface_variant</item>
+        <item name="colorOnSurfaceVariant">@color/on_surface_variant</item>
+        <item name="colorOutline">@color/outline</item>
+        <item name="colorOutlineVariant">@color/outline</item>
+        <item name="colorError">@color/error</item>
+        <item name="android:colorBackground">@color/background</item>
+        <item name="colorOnBackground">@color/on_surface</item>
+
+        <!-- Transparent bars: the screen background shows through instead of a solid green strip. -->
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">@bool/light_bars</item>
+        <item name="android:windowLightNavigationBar">@bool/light_bars</item>
     </style>
 
-    <style name="Theme.FitnessPoseCoach" parent="Base.Theme.FitnessPoseCoach" />
+    <style name="ShapeRounded12" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">12dp</item>
+    </style>
 </resources>

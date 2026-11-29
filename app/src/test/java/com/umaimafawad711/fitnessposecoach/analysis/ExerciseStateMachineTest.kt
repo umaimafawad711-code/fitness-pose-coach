@@ -77,7 +77,7 @@ class ExerciseStateMachineTest {
 
     @Test
     fun threeSlowReps_areCounted() {
-        val sm = ExerciseStateMachine(ExerciseType.PUSH_UP)
+        val sm = ExerciseStateMachine(ExerciseType.PUSHUP)
         repeat(3) { slowRep(sm) }
         assertEquals(3, sm.reps)
     }
