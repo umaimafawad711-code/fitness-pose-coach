@@ -61,6 +61,12 @@ class UserPreferencesTest {
             ApplicationProvider.getApplicationContext()
         ).themeMode)
     }
+    @Test
+    fun voice_isOnByDefault_andPersisted() {
+        assertEquals(true, prefs.voiceEnabled)
+        prefs.voiceEnabled = false
+        assertEquals(false, prefs.voiceEnabled)
+    }
 
     @Test
     fun plankTarget_defaultsTo60_andIsClamped() {

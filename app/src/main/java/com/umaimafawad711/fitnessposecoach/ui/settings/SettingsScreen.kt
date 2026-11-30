@@ -3,6 +3,7 @@ package com.umaimafawad711.fitnessposecoach.ui.settings
 import android.os.Bundle
 import android.text.InputType
 import android.view.View
+import androidx.annotation.DrawableRes
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
@@ -10,6 +11,7 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.umaimafawad711.fitnessposecoach.R
 import com.umaimafawad711.fitnessposecoach.data.UserPreferences
 import com.umaimafawad711.fitnessposecoach.databinding.FragmentSettingsBinding
+import com.umaimafawad711.fitnessposecoach.databinding.ItemSettingRowBinding
 import com.umaimafawad711.fitnessposecoach.ui.WorkoutViewModel
 import com.umaimafawad711.fitnessposecoach.ui.common.InputDialog
 
@@ -24,8 +26,8 @@ class SettingsScreen : Fragment(R.layout.fragment_settings) {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         _binding = FragmentSettingsBinding.bind(view)
 
-        binding.btnName.setOnClickListener { editName() }
-        binding.btnTarget.setOnClickListener {
+        setupRow(binding.rowName, R.drawable.ic_setting_name, "Name") { editName() }
+        setupRow(binding.rowTarget, R.drawable.ic_setting_target, "Daily target") {
             askNumber(
                 title = "Set daily target",
                 hint = "Reps per day",
@@ -35,7 +37,7 @@ class SettingsScreen : Fragment(R.layout.fragment_settings) {
                 maxDigits = 4
             ) { prefs.dailyTarget = it }
         }
-        binding.btnPlankTarget.setOnClickListener {
+        setupRow(binding.rowPlank, R.drawable.ic_setting_plank, "Plank target") {
             askNumber(
                 title = "Set plank target",
                 hint = "Seconds per day",
@@ -45,17 +47,28 @@ class SettingsScreen : Fragment(R.layout.fragment_settings) {
                 maxDigits = 3
             ) { prefs.plankTargetSeconds = it }
         }
-        binding.btnTheme.setOnClickListener { chooseTheme() }
+        setupRow(binding.rowTheme, R.drawable.ic_setting_theme, "Theme") { chooseTheme() }
 
-        refreshLabels()
+        binding.switchVoice.isChecked = prefs.voiceEnabled
+        binding.switchVoice.setOnCheckedChangeListener { _, checked -> prefs.voiceEnabled = checked }
+        // The whole row toggles the switch, not just the small thumb.
+        binding.rowVoice.setOnClickListener { binding.switchVoice.toggle() }
+
+        refreshValues()
     }
 
-    private fun refreshLabels() {
+    private fun setupRow(row: ItemSettingRowBinding, @DrawableRes icon: Int, label: String, onClick: () -> Unit) {
+        row.ivIcon.setImageResource(icon)
+        row.tvLabel.text = label
+        row.root.setOnClickListener { onClick() }
+    }
+
+    private fun refreshValues() {
         val b = _binding ?: return
-        b.btnName.text = "Name: ${prefs.displayName}"
-        b.btnTarget.text = "Daily target: ${prefs.dailyTarget} reps"
-        b.btnPlankTarget.text = "Plank target: ${prefs.plankTargetSeconds} sec"
-        b.btnTheme.text = "Theme: ${themeLabel(prefs.themeMode)}"
+        b.rowName.tvValue.text = prefs.displayName
+        b.rowTarget.tvValue.text = "${prefs.dailyTarget} reps"
+        b.rowPlank.tvValue.text = "${prefs.plankTargetSeconds} sec"
+        b.rowTheme.tvValue.text = themeLabel(prefs.themeMode)
     }
 
     private fun editName() {
@@ -74,12 +87,12 @@ class SettingsScreen : Fragment(R.layout.fragment_settings) {
             validate = { if (it.isBlank()) "Please enter a name" else null },
             onSave = {
                 prefs.userName = it
-                refreshLabels()
+                refreshValues()
             }
         )
     }
 
-    /** One dialog for both targets: validates the range, saves, refreshes the button labels. */
+    /** One dialog for both targets: validates the range, saves, refreshes the row values. */
     private fun askNumber(
         title: String,
         hint: String,
@@ -105,7 +118,7 @@ class SettingsScreen : Fragment(R.layout.fragment_settings) {
             },
             onSave = {
                 onSave(it.toInt())
-                refreshLabels()
+                refreshValues()
             }
         )
     }
@@ -121,7 +134,7 @@ class SettingsScreen : Fragment(R.layout.fragment_settings) {
             .setTitle("Theme")
             .setSingleChoiceItems(labels, modes.indexOf(prefs.themeMode).coerceAtLeast(0)) { dialog, which ->
                 prefs.themeMode = modes[which]
-                refreshLabels()
+                refreshValues()
                 dialog.dismiss()
                 // Recreates the activity with the new colors; navigation state and ViewModel survive.
                 AppCompatDelegate.setDefaultNightMode(modes[which])

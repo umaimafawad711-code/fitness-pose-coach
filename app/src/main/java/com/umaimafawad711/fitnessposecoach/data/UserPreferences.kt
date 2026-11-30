@@ -42,7 +42,12 @@ class UserPreferences(context: Context) {
         set(value) {
             prefs.edit().putInt(KEY_THEME, value).apply()
         }
-
+    /** Voice coach on/off. */
+    var voiceEnabled: Boolean
+        get() = prefs.getBoolean(KEY_VOICE, true)
+        set(value) {
+            prefs.edit().putBoolean(KEY_VOICE, value).apply()
+        }
     companion object {
         const val FILE = "user_prefs"
         const val DEFAULT_NAME = "Champ"
@@ -58,5 +63,6 @@ class UserPreferences(context: Context) {
         private const val KEY_TARGET = "daily_target"
         private const val KEY_PLANK_TARGET = "plank_target_seconds"
         private const val KEY_THEME = "theme_mode"
+        private const val KEY_VOICE = "voice_enabled"
     }
 }

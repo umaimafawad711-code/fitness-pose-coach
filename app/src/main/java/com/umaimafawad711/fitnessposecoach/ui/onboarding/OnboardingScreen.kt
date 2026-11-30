@@ -30,7 +30,7 @@ class OnboardingScreen : Fragment(R.layout.fragment_onboarding) {
                 false
             }
         }
-        binding.btnContinue.setOnClickListener { submit(binding) }
+        binding.btnLetsGo.setOnClickListener { submit(binding) }
 
     }
 

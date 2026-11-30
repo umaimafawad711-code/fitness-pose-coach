@@ -115,6 +115,7 @@ class CameraScreen : Fragment(R.layout.fragment_camera) {
         appContext = requireContext().applicationContext
         analysisExecutor = Executors.newSingleThreadExecutor()
         voiceCoach = VoiceCoach(appContext)
+        voiceCoach?.enabled = viewModel.prefs.voiceEnabled
 
         exercise = viewModel.selectedExercise
         stateMachine = ExerciseStateMachine(exercise)
