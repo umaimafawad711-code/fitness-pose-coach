@@ -68,7 +68,8 @@ android {
         }
         release {
             optimization {
-                enable = true
+                enable = false
+
             }
             if (keystoreProps.isNotEmpty()) {
                 signingConfig = signingConfigs.getByName("release")

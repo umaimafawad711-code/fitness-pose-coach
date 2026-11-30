@@ -1,12 +1,24 @@
-# Add project specific R8 rules here.
-# AGP will combine all keep rule files in src/main/keepRules to pass to R8
-#
-# For more details, see
-#   https://d.android.com/r/tools/r8/keep-rules
+# ==========================================
+# Project Specific R8 Keep Rules
+# ==========================================
 
-# If your project uses WebView with JS, uncomment the following
-# and specify the fully qualified class name to the JavaScript interface
-# class:
-#-keepclassmembers class fqcn.of.javascript.interface.for.webview {
-#   public *;
-#}
+# 1. TensorFlow Lite (MoveNet AI Model)
+# R8 must not rename or remove TFLite native classes, otherwise the app crashes when opening the camera.
+-keep class org.tensorflow.lite.** { *; }
+-dontwarn org.tensorflow.lite.**
+
+# 2. CameraX
+# Keep CameraX classes to prevent crashes during camera initialization in release mode.
+-keep class androidx.camera.** { *; }
+-dontwarn androidx.camera.**
+
+# 3. MPAndroidChart
+# Keep chart classes so the History screen doesn't crash.
+-keep class com.github.mikephil.charting.** { *; }
+-dontwarn com.github.mikephil.charting.**
+
+# 4. Room Database
+# Room usually handles this, but this ensures DAO implementations aren't stripped.
+-keep class * extends androidx.room.RoomDatabase { <init>(); }
+-dontwarn androidx.room.paging.**
+-keep class com.umaimafawad711.fitnessposecoach.** { *; }
